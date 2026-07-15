@@ -1,0 +1,113 @@
+{
+  "name": "material-you-colors",
+  "displayName": "Material You Colors",
+  "description": "Sync VS Code and Cursor colors with kde-material-you-colors, Koi, and the active KDE theme.",
+  "version": "0.1.0",
+  "publisher": "playX18",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/playX18/material-you-colors.git"
+  },
+  "bugs": {
+    "url": "https://github.com/playX18/material-you-colors/issues"
+  },
+  "homepage": "https://github.com/playX18/material-you-colors#readme",
+  "keywords": [
+    "kde",
+    "koi",
+    "material-you",
+    "theme"
+  ],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "materialYouColors.reload",
+        "title": "Reload Material You Theme",
+        "category": "Material You Colors"
+      },
+      {
+        "command": "materialYouColors.setDark",
+        "title": "Use Dark Variant",
+        "category": "Material You Colors"
+      },
+      {
+        "command": "materialYouColors.setLight",
+        "title": "Use Light Variant",
+        "category": "Material You Colors"
+      },
+      {
+        "command": "materialYouColors.toggleVariant",
+        "title": "Toggle Light/Dark Variant",
+        "category": "Material You Colors"
+      }
+    ],
+    "themes": [
+      {
+        "label": "Material You Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/material-you-dark.json"
+      },
+      {
+        "label": "Material You Light",
+        "uiTheme": "vs",
+        "path": "./themes/material-you-light.json"
+      }
+    ],
+    "configuration": {
+      "title": "Material You Colors",
+      "properties": {
+        "materialYouColors.colorsPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the kde-material-you-colors export JSON. Empty uses /tmp/kde-material-you-colors-<username>.json."
+        },
+        "materialYouColors.variant": {
+          "type": "string",
+          "enum": [
+            "dark",
+            "light",
+            "follow"
+          ],
+          "default": "follow",
+          "description": "Theme variant. 'follow' tracks the configured Koi, KDE, or kde-material-you-colors source."
+        },
+        "materialYouColors.followSource": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "koi",
+            "kde",
+            "export"
+          ],
+          "default": "auto",
+          "description": "Source used by the 'follow' variant. 'auto' prefers Koi, then KDE's applied palette, then the kde-material-you-colors export."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf out",
+    "compile": "npm run clean && tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test tests/*.test.js",
+    "prepackage": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.74.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.4.5"
+  }
+}
